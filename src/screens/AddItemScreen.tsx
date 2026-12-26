@@ -207,7 +207,9 @@ export const AddItemScreen = forwardRef<AddItemScreenHandle, AddItemScreenProps>
               onChange={handleCategoryChange}
               options={[
                 { value: "", label: "Select category" },
-                ...categories.map((c) => ({ value: c.id, label: c.name })),
+                ...[...categories]
+                  .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" }))
+                  .map((c) => ({ value: c.id, label: c.name })),
                 { value: NEW_CATEGORY_VALUE, label: "+ New Category" },
               ]}
               error={categoryError}
